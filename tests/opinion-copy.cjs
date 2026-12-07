@@ -22,6 +22,8 @@ export function createBackend(){return{
 const forbidden=/투표|한\s*표|\d+표|\bVOTE\b/i;
 async function inspect(page){
  assert.equal(await page.locator('#remainingVoteCount, #voteCount').count(),0,'Voting total and remaining allowance widgets must be removed');
+ assert.equal(await page.locator('.hero-visual, #winnerTitle, #winnerBadge, #winnerSymbol').count(),0,'First-place hero card must stay removed');
+ assert.ok(!/1위|될까요/.test(await page.locator('.hero').allTextContents().then(v=>v.join(''))),'No first-place teaser in the hero');
  const copy=await page.evaluate(()=>[
    document.title,document.body.textContent,
    ...[...document.querySelectorAll('[aria-label],[alt],[download],meta[content]')].flatMap(e=>['aria-label','alt','download','content'].map(k=>e.getAttribute(k)||''))

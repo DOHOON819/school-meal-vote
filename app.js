@@ -10,9 +10,7 @@ const elements = {
   proposalCount: $('#proposalCount'), sort: $('#sortSelect'), refresh: $('#refreshButton'),
   boardTitle: $('#boardTitle'), boardDescription: $('#boardDescription'), emptySymbol: $('#emptySymbol'), emptyTitle: $('#emptyTitle'), emptyDescription: $('#emptyDescription'),
   heroEyebrow: $('#heroEyebrow'), heroTitle: $('#heroTitle'), heroDescription: $('#heroDescription'), heroComposeButton: $('#heroComposeButton'), heroSecondaryLink: $('#heroSecondaryLink'),
-  heroTagOne: $('#heroTagOne'), heroTagTwo: $('#heroTagTwo'), winnerBadge: $('#winnerBadge'),
   rankingEyebrow: $('#rankingEyebrow'), rankingTitle: $('#rankingTitle'), rankingDescription: $('#rankingDescription'), rankingComposeButton: $('#rankingComposeButton'), rankingListButton: $('#rankingListButton'),
-  winnerSymbol: $('#winnerSymbol'), winnerTitle: $('#winnerTitle'), winnerHint: $('#winnerHint'), winnerVotes: $('#winnerVotes'),
   composer: $('#composerDialog'), proposalForm: $('#proposalForm'), title: $('#titleInput'), author: $('#authorInput'), proposalType: $('#proposalTypeInput'),
   titleFieldLabel: $('#titleFieldLabel'), composerTitle: $('#composerTitle'), submit: $('#submitProposalButton'),
   formError: $('#proposalFormError'),
@@ -142,27 +140,6 @@ function renderRanking() {
   }).join('');
 }
 
-function renderWinner() {
-  const opinion = state.kind === 'opinion';
-  const candidates = ranked(state.proposals.filter(item => item.type === state.kind));
-  const winner = candidates.find(item => socialFor(item.id).likes + socialFor(item.id).dislikes > 0);
-  const plate = elements.winnerSymbol.closest('.plate');
-  if (!winner) {
-    plate.classList.remove('has-winner');
-    elements.winnerSymbol.textContent = '?';
-    elements.winnerTitle.textContent = opinion ? '어떤 의견이 1위가 될까요?' : '어떤 메뉴가 1위가 될까요?';
-    elements.winnerHint.textContent = candidates.length ? '첫 공감을 기다리는 중' : (opinion ? '첫 의견을 기다리는 중' : '첫 메뉴를 기다리는 중');
-    elements.winnerVotes.textContent = '♥ 0';
-    return;
-  }
-  const social = socialFor(winner.id);
-  plate.classList.add('has-winner');
-  elements.winnerSymbol.textContent = '1위';
-  elements.winnerTitle.textContent = winner.title;
-  elements.winnerHint.textContent = '지금 가장 많은 공감';
-  elements.winnerVotes.textContent = `♥ ${social.likes}`;
-}
-
 function updateBoardCopy(items) {
   const opinion = state.kind === 'opinion';
   elements.boardTitle.textContent = opinion ? '학교 의견' : '급식 의견';
@@ -183,9 +160,6 @@ function updateModeCopy() {
   elements.heroComposeButton.textContent = '의견 내기';
   elements.heroSecondaryLink.href = opinion ? '?tab=meal#ideas' : '?tab=opinion#topOpinions';
   elements.heroSecondaryLink.innerHTML = opinion ? '급식 의견 보기 <span>↓</span>' : '학교 의견 보기 <span>↓</span>';
-  elements.heroTagOne.textContent = opinion ? '의견 내기!' : '🍝 메뉴 제안!';
-  elements.heroTagTwo.textContent = '✓ 언제나 참여';
-  elements.winnerBadge.textContent = opinion ? '학교 의견 현재 1위' : '급식 의견 현재 1위';
   elements.rankingEyebrow.textContent = opinion ? 'STUDENT VOICE' : 'MEAL CHOICE';
   elements.rankingTitle.innerHTML = opinion ? '학교 의견<br><em>TOP 5</em>' : '급식 의견<br><em>TOP 5</em>';
   elements.rankingDescription.textContent = opinion
@@ -205,7 +179,6 @@ function render() {
   elements.proposalCount.textContent = state.proposals.length.toLocaleString('ko-KR');
   $$('[data-ranking-kind]').forEach(button => button.classList.toggle('active', button.dataset.rankingKind === state.kind));
   renderRanking();
-  renderWinner();
 }
 
 async function load({ quiet = false } = {}) {
@@ -409,7 +382,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   $$('[data-ranking-kind]').forEach(button => button.classList.toggle('active', button.dataset.rankingKind === state.kind));
   updateModeCopy();
   updateBoardCopy([]);
-  renderWinner();
   backend.getName().then(name => {
     if (name) { localStorage.setItem('school-meal-vote:name', name); setNameLocally(name); }
   }).catch(() => {});

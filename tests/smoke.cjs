@@ -48,7 +48,7 @@ const { chromium } = require('C:/Users/do819/.cache/codex-runtimes/codex-primary
   if (!(await page.locator('#topOpinions').innerText()).includes('반영되지 않으면 다음 순위')) throw new Error('Student TOP 5 follow-up policy is missing');
   if ((await page.locator('#rankingDescription').innerText()).includes('급식')) throw new Error('Meal keyword is mixed into the student opinion TOP 5 copy');
   if ((await page.locator('.qr-card.opinion-qr').innerText()).includes('급식')) throw new Error('Meal keyword is mixed into the student opinion QR copy');
-  if ((await page.locator('#heroTagOne').innerText()).includes('🍝')) throw new Error('Food icon is still visible in opinion hero');
+  if (await page.locator('.hero-visual, #winnerTitle, #heroTagOne').count()) throw new Error('Removed first-place card must not appear');
   if (!(await page.locator('#boardTitle').innerText()).includes('학교 의견')) throw new Error('Opinion board copy is missing');
   if (await page.locator('.vote-cap').count()) throw new Error('Unverified 2,000-vote cap note is still visible');
   if ((await page.locator('body').innerText()).includes('2,000')) throw new Error('Unverified 2,000 figure is still visible');

@@ -22,7 +22,7 @@ const { chromium } = require('C:/Users/do819/.cache/codex-runtimes/codex-primary
   await viewerContext.close();
   await card.locator('[data-action="like"]').click();
   await page.waitForFunction(() => document.querySelector('#toast')?.textContent.includes('이 의견에 공감했어요'), null, { timeout: 20000 });
-  await page.waitForFunction(expected => document.querySelector('#winnerTitle')?.textContent === expected, title, { timeout: 20000 });
+  if (await page.locator('#winnerTitle').count()) throw new Error('Removed first-place card must not reappear');
   await page.waitForFunction(expected => [...document.querySelectorAll('.rank-card')].some(item => item.innerText.includes(expected) && item.innerText.includes('공감 1개')), title, { timeout: 20000 });
   await page.waitForFunction(expected => {
     const candidate = [...document.querySelectorAll('.idea-card')].find(item => item.innerText.includes(expected));
