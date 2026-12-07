@@ -7,7 +7,7 @@ const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const elements = {
   grid: $('#ideaGrid'), ranking: $('#rankingBoard'), loading: $('#loadingCard'), loadingMessage: $('#loadingMessage'), empty: $('#emptyState'), summary: $('#resultSummary'),
-  proposalCount: $('#proposalCount'), voteCount: $('#voteCount'), remainingVoteCount: $('#remainingVoteCount'), sort: $('#sortSelect'), refresh: $('#refreshButton'),
+  proposalCount: $('#proposalCount'), sort: $('#sortSelect'), refresh: $('#refreshButton'),
   boardTitle: $('#boardTitle'), boardDescription: $('#boardDescription'), emptySymbol: $('#emptySymbol'), emptyTitle: $('#emptyTitle'), emptyDescription: $('#emptyDescription'),
   heroEyebrow: $('#heroEyebrow'), heroTitle: $('#heroTitle'), heroDescription: $('#heroDescription'), heroComposeButton: $('#heroComposeButton'), heroSecondaryLink: $('#heroSecondaryLink'),
   heroTagOne: $('#heroTagOne'), heroTagTwo: $('#heroTagTwo'), winnerBadge: $('#winnerBadge'),
@@ -203,8 +203,6 @@ function render() {
   updateBoardCopy(items);
   updateModeCopy();
   elements.proposalCount.textContent = state.proposals.length.toLocaleString('ko-KR');
-  elements.voteCount.textContent = [...state.social.values()].reduce((sum, social) => sum + social.likes + social.dislikes, 0).toLocaleString('ko-KR');
-  elements.remainingVoteCount.textContent = `${Math.max(0, MAX_ACTIVE_VOTES - activeVoteCount())}/${MAX_ACTIVE_VOTES}`;
   $$('[data-ranking-kind]').forEach(button => button.classList.toggle('active', button.dataset.rankingKind === state.kind));
   renderRanking();
   renderWinner();

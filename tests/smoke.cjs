@@ -36,7 +36,7 @@ const { chromium } = require('C:/Users/do819/.cache/codex-runtimes/codex-primary
   if (!placeholder.includes('신청곡')) throw new Error(`Opinion composer did not switch: ${placeholder}; ${errors.join(' | ')}`);
   if ((await page.locator('[data-proposal-type="opinion"]').innerText()).includes('급식')) throw new Error('Meal keyword is mixed into the student opinion composer');
   if (await page.locator('#opinionTopicInput, #opinionTopicField').count()) throw new Error('Unneeded opinion type field is still present');
-  if (!(await page.locator('#remainingVoteCount').innerText()).includes('/2')) throw new Error('Two-vote allowance is not shown');
+  if (await page.locator('#remainingVoteCount, #voteCount').count()) throw new Error('Removed voting statistics must not be shown');
   if ((await page.locator('#proposalForm textarea').count())) throw new Error('Complex description or ingredient field is present');
   if (await page.locator('#authorInput').getAttribute('placeholder') !== '10101 OOO') throw new Error('Author format placeholder missing');
   await page.locator('[data-close-modal]').click();

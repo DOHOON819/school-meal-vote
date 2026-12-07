@@ -68,7 +68,7 @@ button { border: 0; cursor: pointer; }
 .tag-two { right: -10px; bottom: 92px; animation-delay: -2s; transform: rotate(4deg); }
 @keyframes float { 50% { translate: 0 -10px; } }
 
-.stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1080px; margin: -42px auto 0; position: relative; z-index: 3; border-radius: 25px; overflow: hidden; background: var(--ink); color: white; box-shadow: var(--shadow); }
+.stats-strip { display: grid; grid-template-columns: 1fr; max-width: 540px; margin: -42px auto 0; position: relative; z-index: 3; border-radius: 25px; overflow: hidden; background: var(--ink); color: white; box-shadow: var(--shadow); }
 .stats-strip div { padding: 25px 32px; display: flex; align-items: baseline; gap: 12px; justify-content: center; border-right: 1px solid rgba(255,255,255,.13); }
 .stats-strip div:last-child { border: 0; }
 .stats-strip strong { color: var(--lime); font-size: 30px; }
@@ -261,7 +261,7 @@ footer a:hover, footer button:hover { color: white; }
   .plate span { font-size: 72px; }
   .tag-one { left: -4px; top: 65px; }
   .tag-two { right: -2px; bottom: 43px; }
-  .stats-strip { grid-template-columns: repeat(3, 1fr); margin-top: -28px; border-radius: 20px; }
+  .stats-strip { grid-template-columns: 1fr; margin-top: -28px; border-radius: 20px; }
   .stats-strip div { padding: 17px 6px; }
   .stats-strip strong { font-size: 20px; }
   .stats-strip span { font-size: 10px; }
