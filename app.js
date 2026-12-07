@@ -1,4 +1,4 @@
-import { createBackend } from './backend.js?v=13';
+import { createBackend } from './backend.js?v=14';
 
 const backend = createBackend();
 const requestedKind = new URLSearchParams(location.search).get('tab');
@@ -43,7 +43,7 @@ function scheduleWeeklyReset() {
     state.proposals = [];
     state.social = new Map();
     render();
-    toast('새 주 투표가 시작됐어요!');
+    toast('새로운 한 주의 의견을 모아요!');
     await load({ quiet: true });
     scheduleWeeklyReset();
   }, delay);
@@ -102,14 +102,14 @@ function proposalCard(proposal) {
   const comments = social.comments.length
     ? social.comments.map(comment => `<div class="comment"><strong>${escapeHtml(comment.name)}</strong>${escapeHtml(comment.body)}</div>`).join('')
     : '<p class="comment-empty">첫 댓글을 남겨보세요.</p>';
-  const typeLabel = proposal.type === 'opinion' ? '💬 학생 의견' : '🍱 급식 메뉴';
-  const positiveLabel = proposal.type === 'meal' ? '먹고 싶어요' : '좋아요';
+  const typeLabel = proposal.type === 'opinion' ? '💬 학교 의견' : '🍱 급식 의견';
+  const positiveLabel = proposal.type === 'meal' ? '먹고 싶어요' : '공감해요';
   const voteDisabled = state.busy.has(proposal.id) ? ' disabled' : '';
   return `<article class="idea-card" data-id="${proposal.id}">
     <div class="card-top"><span class="category-chip${proposal.type === 'opinion' ? ' opinion' : ''}">${typeLabel}</span>${mine ? '<button class="delete-button" data-action="delete" type="button">내가 올린 글 삭제</button>' : ''}</div>
     <h3>${escapeHtml(proposal.title)}</h3>
     <div class="author-row"><span class="author"><i class="avatar">${escapeHtml(initials(proposal.author))}</i>${escapeHtml(proposal.author)}</span><time>${relativeTime(proposal.createdAt)}</time></div>
-    <small class="support-count">현재 ${social.likes.toLocaleString('ko-KR')}표</small>
+    <small class="support-count">공감 ${social.likes.toLocaleString('ko-KR')}개</small>
     <div class="vote-bar">
       <button class="vote-button like${social.mine === 1 ? ' active' : ''}" data-action="like" type="button" aria-pressed="${social.mine === 1}"${voteDisabled}>${social.mine === 1 ? '✓ ' + positiveLabel + ' 취소' : '♥ ' + positiveLabel} <b>${social.likes}</b></button>
       <button class="vote-button dislike${social.mine === -1 ? ' active' : ''}" data-action="dislike" type="button" aria-pressed="${social.mine === -1}"${voteDisabled}>${social.mine === -1 ? '✓ 별로예요 취소' : '– 별로예요'} <b>${social.dislikes}</b></button>
@@ -127,8 +127,8 @@ function renderRanking() {
   const entries = ranked(state.proposals.filter(item => item.type === state.kind)).slice(0, 5);
   if (!entries.length) {
     elements.ranking.innerHTML = opinion
-      ? '<div class="ranking-empty"><span>💬</span><strong>아직 올라온 학생 의견이 없어요</strong><small>첫 의견을 내면 여기에서 1위가 됩니다.</small></div>'
-      : '<div class="ranking-empty"><span>🍱</span><strong>아직 올라온 급식 메뉴가 없어요</strong><small>첫 메뉴를 제안하면 여기에서 1위가 됩니다.</small></div>';
+      ? '<div class="ranking-empty"><span>💬</span><strong>아직 올라온 학교 의견이 없어요</strong><small>첫 의견을 내면 여기에서 1위가 됩니다.</small></div>'
+      : '<div class="ranking-empty"><span>🍱</span><strong>아직 올라온 급식 의견이 없어요</strong><small>첫 메뉴를 제안하면 여기에서 1위가 됩니다.</small></div>';
     return;
   }
   elements.ranking.innerHTML = entries.map((proposal, index) => {
@@ -137,7 +137,7 @@ function renderRanking() {
     return `<article class="rank-card" data-id="${proposal.id}">
       <span class="rank-number">${index + 1}</span>
       <h3>${escapeHtml(proposal.title)}</h3>
-      <div class="rank-meta"><span>${opinion ? '학생 의견' : '급식 메뉴'} · ${social.likes.toLocaleString('ko-KR')}표</span><button class="rank-vote${social.mine === 1 ? ' active' : ''}" data-action="like" type="button"${disabled}>${social.mine === 1 ? '✓ 투표 취소' : '♥ 한 표'}</button></div>
+      <div class="rank-meta"><span>${opinion ? '학교 의견' : '급식 의견'} · 공감 ${social.likes.toLocaleString('ko-KR')}개</span><button class="rank-vote${social.mine === 1 ? ' active' : ''}" data-action="like" type="button"${disabled}>${social.mine === 1 ? '✓ 공감 취소' : '♥ 공감'}</button></div>
     </article>`;
   }).join('');
 }
@@ -151,7 +151,7 @@ function renderWinner() {
     plate.classList.remove('has-winner');
     elements.winnerSymbol.textContent = '?';
     elements.winnerTitle.textContent = opinion ? '어떤 의견이 1위가 될까요?' : '어떤 메뉴가 1위가 될까요?';
-    elements.winnerHint.textContent = candidates.length ? '첫 투표를 기다리는 중' : (opinion ? '첫 의견을 기다리는 중' : '첫 메뉴를 기다리는 중');
+    elements.winnerHint.textContent = candidates.length ? '첫 공감을 기다리는 중' : (opinion ? '첫 의견을 기다리는 중' : '첫 메뉴를 기다리는 중');
     elements.winnerVotes.textContent = '♥ 0';
     return;
   }
@@ -159,40 +159,40 @@ function renderWinner() {
   plate.classList.add('has-winner');
   elements.winnerSymbol.textContent = '1위';
   elements.winnerTitle.textContent = winner.title;
-  elements.winnerHint.textContent = opinion ? '지금 가장 많은 공감' : '지금 가장 많은 표';
+  elements.winnerHint.textContent = '지금 가장 많은 공감';
   elements.winnerVotes.textContent = `♥ ${social.likes}`;
 }
 
 function updateBoardCopy(items) {
   const opinion = state.kind === 'opinion';
-  elements.boardTitle.textContent = opinion ? '학생 의견에 투표해요' : '먹고 싶은 급식에 투표해요';
-  elements.boardDescription.textContent = opinion ? '아래 의견에 누른 표가 학생 의견 TOP 5 순위에 바로 반영돼요.' : '먹고 싶은 메뉴 이름을 보고 한 표를 눌러주세요.';
+  elements.boardTitle.textContent = opinion ? '학교 의견' : '급식 의견';
+  elements.boardDescription.textContent = opinion ? '학교에서의 개선점을 제안하고 친구들의 의견에 공감을 남겨주세요.' : '먹고 싶은 메뉴를 제안하고 친구들의 의견에 공감을 남겨주세요.';
   elements.loadingMessage.textContent = opinion ? '친구들의 의견을 모으고 있어요…' : '친구들의 메뉴를 모으고 있어요…';
   elements.emptySymbol.textContent = opinion ? '💬' : '🍽️';
   elements.emptyTitle.textContent = opinion ? '아직 올라온 의견이 없어요' : '아직 올라온 메뉴가 없어요';
   elements.emptyDescription.textContent = opinion ? '학교생활에 관한 의견을 자유롭게 내보세요.' : '먹고 싶은 메뉴를 첫 번째로 제안해 보세요.';
-  elements.summary.textContent = `${opinion ? '학생 의견' : '급식 메뉴'} ${items.length}개`;
+  elements.summary.textContent = `${opinion ? '학교 의견' : '급식 의견'} ${items.length}개`;
 }
 
 function updateModeCopy() {
   const opinion = state.kind === 'opinion';
   document.body.classList.toggle('opinion-mode', opinion);
-  elements.heroEyebrow.textContent = '언제나 의견·투표 가능 · 투표 결과는 매주 집계';
-  elements.heroTitle.innerHTML = opinion ? '우리 학교,<br><em>우리 의견</em>으로.' : '우리 학교,<br><em>우리의 한 표</em>로.';
-  elements.heroDescription.textContent = opinion ? '언제나 쉽게 학생 의견을 내고 투표할 수 있어요. 받은 표는 학생 의견 TOP 5 순위에 바로 반영됩니다.' : '언제나 쉽게 먹고 싶은 메뉴를 제안하고 투표할 수 있어요. 친구들의 선택이 진짜 급식이 될 수도 있습니다.';
+  elements.heroEyebrow.textContent = '언제나 의견 내기 · 매주 새롭게 모아요';
+  elements.heroTitle.innerHTML = opinion ? '우리 학교,<br><em>우리 의견</em>으로.' : '우리 급식,<br><em>우리 의견</em>으로.';
+  elements.heroDescription.textContent = opinion ? '언제나 쉽게 학교에서의 개선점을 제안할 수 있어요. 친구들의 공감은 학교 의견 TOP 5에 바로 반영됩니다.' : '언제나 쉽게 먹고 싶은 메뉴를 제안할 수 있어요. 친구들의 의견이 진짜 급식이 될 수도 있습니다.';
   elements.heroComposeButton.textContent = '의견 내기';
   elements.heroSecondaryLink.href = opinion ? '?tab=meal#ideas' : '?tab=opinion#topOpinions';
-  elements.heroSecondaryLink.innerHTML = opinion ? '급식 메뉴 투표 보기 <span>↓</span>' : '학생 의견 TOP 5 보기 <span>↓</span>';
+  elements.heroSecondaryLink.innerHTML = opinion ? '급식 의견 보기 <span>↓</span>' : '학교 의견 보기 <span>↓</span>';
   elements.heroTagOne.textContent = opinion ? '의견 내기!' : '🍝 메뉴 제안!';
-  elements.heroTagTwo.textContent = '✓ 학생 한 표';
-  elements.winnerBadge.textContent = opinion ? '학생 의견 현재 1위' : '급식 투표 현재 1위';
+  elements.heroTagTwo.textContent = '✓ 언제나 참여';
+  elements.winnerBadge.textContent = opinion ? '학교 의견 현재 1위' : '급식 의견 현재 1위';
   elements.rankingEyebrow.textContent = opinion ? 'STUDENT VOICE' : 'MEAL CHOICE';
-  elements.rankingTitle.innerHTML = opinion ? '학생 의견<br><em>TOP 5</em>' : '급식 메뉴<br><em>TOP 5</em>';
+  elements.rankingTitle.innerHTML = opinion ? '학교 의견<br><em>TOP 5</em>' : '급식 의견<br><em>TOP 5</em>';
   elements.rankingDescription.textContent = opinion
-    ? '아래 학생 의견 투표에서 받은 표가 이 순위에 바로 반영돼요. 가장 많은 표를 받은 의견부터 학교에 문의하고, 반영되지 않으면 다음 순위로 이어가요.'
-    : '아래 급식 메뉴 투표에서 받은 표가 이 순위에 바로 반영돼요. 가장 많은 표를 받은 메뉴를 한눈에 확인할 수 있어요.';
+    ? '아래 학교 의견에 남긴 공감이 순위에 바로 반영돼요. 가장 많은 공감을 받은 의견부터 학교에 문의하고, 반영되지 않으면 다음 순위로 이어가요.'
+    : '아래 급식 의견에 남긴 공감이 순위에 바로 반영돼요. 가장 많은 공감을 받은 메뉴를 한눈에 확인할 수 있어요.';
   elements.rankingComposeButton.textContent = opinion ? '내 의견 내기' : '먹고 싶은 메뉴 제안하기';
-  elements.rankingListButton.textContent = opinion ? '전체 학생 의견 보기 ↓' : '전체 급식 메뉴 보기 ↓';
+  elements.rankingListButton.textContent = opinion ? '전체 학교 의견 보기 ↓' : '전체 급식 의견 보기 ↓';
 }
 
 function render() {
@@ -233,7 +233,7 @@ async function handleVote(proposalId, requested) {
   const social = socialFor(proposalId);
   const next = social.mine === requested ? 0 : requested;
   if (next !== 0 && social.mine === 0 && activeVoteCount() >= MAX_ACTIVE_VOTES) {
-    toast('투표권 2표를 모두 사용했어요. 기존 투표를 취소하면 다시 투표할 수 있어요.');
+    toast('동시에 반응할 수 있는 의견은 2개예요. 기존 반응을 취소하면 다른 의견에 참여할 수 있어요.');
     return;
   }
   const previous = { ...social };
@@ -247,13 +247,13 @@ async function handleVote(proposalId, requested) {
   try {
     await backend.vote(proposalId, next);
     const proposal = state.proposals.find(item => item.id === proposalId);
-    if (next === 0) toast(requested === 1 ? '좋아요 투표를 취소했어요.' : '별로예요 투표를 취소했어요.');
-    else if (next === 1) toast(proposal?.type === 'meal' ? '먹고 싶어요에 한 표를 눌렀어요!' : '이 의견에 한 표를 눌렀어요!');
-    else toast('별로예요에 한 표를 눌렀어요.');
+    if (next === 0) toast(requested === 1 ? '공감을 취소했어요.' : '별로예요를 취소했어요.');
+    else if (next === 1) toast(proposal?.type === 'meal' ? '먹고 싶어요를 남겼어요!' : '이 의견에 공감했어요!');
+    else toast('별로예요를 남겼어요.');
   } catch (error) {
     Object.assign(social, previous);
     render();
-    toast(error.message || '투표하지 못했어요.');
+    toast(error.message || '반응을 남기지 못했어요.');
   } finally { state.busy.delete(proposalId); render(); }
 }
 
@@ -315,8 +315,8 @@ function selectComposerType(type) {
   elements.proposalType.value = type;
   $$('.type-option').forEach(button => button.classList.toggle('active', button.dataset.proposalType === type));
   const opinion = type === 'opinion';
-  elements.composerTitle.textContent = opinion ? '어떤 학생 의견을 올릴까요?' : '어떤 급식이 먹고 싶나요?';
-  elements.titleFieldLabel.innerHTML = opinion ? '학생 의견 <b>필수</b>' : '먹고 싶은 메뉴 <b>필수</b>';
+  elements.composerTitle.textContent = opinion ? '어떤 학교 의견을 올릴까요?' : '어떤 급식이 먹고 싶나요?';
+  elements.titleFieldLabel.innerHTML = opinion ? '학교 의견 <b>필수</b>' : '먹고 싶은 메뉴 <b>필수</b>';
   elements.title.placeholder = opinion ? '예: 점심시간에 신청곡을 틀어주세요' : '예: 치킨마요 덮밥';
 }
 
@@ -395,9 +395,9 @@ $$('[data-view-ranking]').forEach(button => button.addEventListener('click', () 
   $('#ideas').scrollIntoView({ behavior: 'smooth' });
 }));
 elements.sort.addEventListener('change', () => { state.sort = elements.sort.value; render(); });
-elements.refresh.addEventListener('click', async () => { await load({ quiet: true }); toast('최신 투표로 새로고침했어요.'); });
+elements.refresh.addEventListener('click', async () => { await load({ quiet: true }); toast('최신 의견을 불러왔어요.'); });
 $('#copyLinkButton').addEventListener('click', async () => {
-  const shareData = { title: '서운픽', text: '서운중 메뉴와 의견 투표에 참여해 줘!', url: location.origin + location.pathname };
+  const shareData = { title: '서운픽', text: '서운중 급식 의견과 학교 의견을 함께 나눠요!', url: location.origin + location.pathname };
   try {
     if (navigator.share) await navigator.share(shareData);
     else { await navigator.clipboard.writeText(shareData.url); toast('링크를 복사했어요.'); }

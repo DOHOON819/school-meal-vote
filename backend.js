@@ -275,8 +275,8 @@ export function createBackend() {
     },
 
     async vote(proposalId, value) {
-      if (!/^[0-9a-f]{64}$/.test(proposalId) || ![-1, 0, 1].includes(value)) throw new Error('올바르지 않은 투표예요.');
-      if (value !== 0 && !myActiveVotes.has(proposalId) && myActiveVotes.size >= 2) throw new Error('투표권 2표를 모두 사용했어요. 기존 투표를 취소하면 다시 투표할 수 있어요.');
+      if (!/^[0-9a-f]{64}$/.test(proposalId) || ![-1, 0, 1].includes(value)) throw new Error('올바르지 않은 반응이에요.');
+      if (value !== 0 && !myActiveVotes.has(proposalId) && myActiveVotes.size >= 2) throw new Error('동시에 반응할 수 있는 의견은 2개예요. 기존 반응을 취소하면 다른 의견에 참여할 수 있어요.');
       const createdAt = Math.max(now(), (reactionTimes.get(proposalId) || 0) + 1);
       const event = sign({
         kind: PROFILE_KIND,

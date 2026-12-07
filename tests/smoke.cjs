@@ -10,9 +10,9 @@ const { chromium } = require('C:/Users/do819/.cache/codex-runtimes/codex-primary
   const pageText = await page.locator('body').innerText();
   if (!(await page.locator('#topOpinions').count())) throw new Error('TOP 5 section missing');
   if (await page.locator('[data-ranking-kind]').count() !== 2) throw new Error('TOP 5 switch is missing');
-  if (!(await page.locator('#rankingTitle').innerText()).includes('급식 메뉴')) throw new Error('Meal TOP 5 is missing on meal tab');
+  if (!(await page.locator('#rankingTitle').innerText()).includes('급식 의견')) throw new Error('Meal TOP 5 is missing on meal tab');
   await page.locator('[data-ranking-kind="opinion"]').click();
-  if (!(await page.locator('#rankingTitle').innerText()).includes('학생 의견')) throw new Error('TOP 5 switch did not open student opinions');
+  if (!(await page.locator('#rankingTitle').innerText()).includes('학교 의견')) throw new Error('TOP 5 switch did not open school opinions');
   if (!(await page.locator('[data-kind="opinion"].active').count())) throw new Error('Lower student opinion tab did not sync with TOP 5 switch');
   await page.locator('[data-ranking-kind="meal"]').click();
   if (await page.locator('.poster-download').count()) throw new Error('Paper/poster promotion must not appear on the website');
@@ -43,13 +43,13 @@ const { chromium } = require('C:/Users/do819/.cache/codex-runtimes/codex-primary
   await page.goto('http://127.0.0.1:4173/?tab=opinion#topOpinions', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('body.opinion-mode');
   if (!(await page.locator('[data-kind="opinion"].active').count())) throw new Error('Opinion tab is not active on opinion TOP 5 URL');
-  if (!(await page.locator('#rankingTitle').innerText()).includes('학생 의견')) throw new Error('Student opinion TOP 5 is missing on opinion tab');
+  if (!(await page.locator('#rankingTitle').innerText()).includes('학교 의견')) throw new Error('School opinion TOP 5 is missing on opinion tab');
   if (!(await page.locator('[data-ranking-kind="opinion"].active').count())) throw new Error('Student opinion TOP 5 switch is not active');
   if (!(await page.locator('#topOpinions').innerText()).includes('반영되지 않으면 다음 순위')) throw new Error('Student TOP 5 follow-up policy is missing');
   if ((await page.locator('#rankingDescription').innerText()).includes('급식')) throw new Error('Meal keyword is mixed into the student opinion TOP 5 copy');
   if ((await page.locator('.qr-card.opinion-qr').innerText()).includes('급식')) throw new Error('Meal keyword is mixed into the student opinion QR copy');
   if ((await page.locator('#heroTagOne').innerText()).includes('🍝')) throw new Error('Food icon is still visible in opinion hero');
-  if (!(await page.locator('#boardTitle').innerText()).includes('학생 의견')) throw new Error('Opinion vote board copy is missing');
+  if (!(await page.locator('#boardTitle').innerText()).includes('학교 의견')) throw new Error('Opinion board copy is missing');
   if (await page.locator('.vote-cap').count()) throw new Error('Unverified 2,000-vote cap note is still visible');
   if ((await page.locator('body').innerText()).includes('2,000')) throw new Error('Unverified 2,000 figure is still visible');
   await page.screenshot({ path: 'D:/CodexData/temp/seoun-vote-desktop.png', fullPage: true });
@@ -58,7 +58,7 @@ const { chromium } = require('C:/Users/do819/.cache/codex-runtimes/codex-primary
   await mobile.waitForTimeout(500);
   if (!(await mobile.locator('[data-ranking-kind="opinion"]').isVisible())) throw new Error('Student opinion TOP 5 switch is hidden on mobile');
   await mobile.locator('[data-ranking-kind="opinion"]').click();
-  if (!(await mobile.locator('#rankingTitle').innerText()).includes('학생 의견')) throw new Error('Mobile TOP 5 switch did not open student opinions');
+  if (!(await mobile.locator('#rankingTitle').innerText()).includes('학교 의견')) throw new Error('Mobile TOP 5 switch did not open school opinions');
   const mobileFooterImage = await mobile.locator('.footer-logo-panel img').evaluate(img => ({ width: img.getBoundingClientRect().width, height: img.getBoundingClientRect().height }));
   if (mobileFooterImage.width !== 180 || mobileFooterImage.height !== 34) throw new Error(`Mobile footer logo dimensions are wrong: ${JSON.stringify(mobileFooterImage)}`);
   await mobile.screenshot({ path: 'D:/CodexData/temp/seoun-vote-mobile.png', fullPage: true });

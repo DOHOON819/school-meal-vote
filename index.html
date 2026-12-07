@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#16351f">
-  <meta name="description" content="서운중학교 학생들이 언제나 쉽게 급식 메뉴와 학생 의견을 내고 투표하는 공간">
-  <meta property="og:title" content="서운픽 — 서운중 학생 투표">
-  <meta property="og:description" content="언제나 쉽게 의견을 내고 투표해요. 투표 결과는 매주 집계됩니다.">
-  <title>서운픽 — 서운중 학생 투표</title>
+  <meta name="description" content="서운중학교 학생들이 언제나 쉽게 급식 의견과 학교 의견을 나누는 공간">
+  <meta property="og:title" content="서운픽 — 서운중 학생 의견">
+  <meta property="og:description" content="언제나 쉽게 급식 의견과 학교 의견을 나눠요.">
+  <title>서운픽 — 서운중 학생 의견</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=15">
   <link rel="stylesheet" href="creator-credit.css?v=1">
@@ -17,7 +17,7 @@
   <header class="topbar">
     <a class="school-brand" href="#top" aria-label="서운픽 홈">
       <img src="assets/seoun-official-logo.png" alt="서운중학교">
-      <span>학생 투표</span>
+      <span>학생 의견</span>
     </a>
     <nav class="top-actions" aria-label="주요 메뉴">
       <button class="ghost-button" id="identityButton" type="button"><span aria-hidden="true">☺</span> <span id="identityLabel">10101 OOO</span></button>
@@ -28,44 +28,44 @@
   <main id="top">
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <span class="eyebrow" id="heroEyebrow">언제나 의견·투표 가능 · 투표 결과는 매주 집계</span>
-        <h1 id="heroTitle">우리 학교,<br><em>우리의 한 표</em>로.</h1>
-        <p id="heroDescription">언제나 쉽게 의견을 내고 투표할 수 있어요. 먹고 싶은 메뉴와 학생 의견을 자유롭게 제안해 주세요.</p>
+        <span class="eyebrow" id="heroEyebrow">언제나 의견 내기 · 매주 새롭게 모아요</span>
+        <h1 id="heroTitle">우리 급식,<br><em>우리 의견</em>으로.</h1>
+        <p id="heroDescription">언제나 쉽게 급식 의견과 학교 의견을 나눌 수 있어요.</p>
         <div class="hero-actions">
           <button class="primary-button large" id="heroComposeButton" data-open-composer type="button">의견 내기</button>
-          <a class="text-link" id="heroSecondaryLink" href="?tab=opinion#topOpinions">학생 의견 TOP 5 보기 <span>↓</span></a>
+          <a class="text-link" id="heroSecondaryLink" href="?tab=opinion#topOpinions">학교 의견 보기 <span>↓</span></a>
         </div>
       </div>
-      <div class="hero-visual" aria-label="학생 투표 현재 1위">
+      <div class="hero-visual" aria-label="가장 많은 공감을 받은 의견">
         <div class="plate-card">
-          <span class="plate-badge" id="winnerBadge">급식 투표 현재 1위</span>
+          <span class="plate-badge" id="winnerBadge">급식 의견 현재 1위</span>
           <div class="plate question-plate" aria-hidden="true"><span id="winnerSymbol">?</span></div>
           <h2 id="winnerTitle">어떤 메뉴가 1위가 될까요?</h2>
           <div class="mini-vote"><span id="winnerHint">첫 메뉴를 기다리는 중</span><b id="winnerVotes">♥ 0</b></div>
         </div>
         <span class="float-tag tag-one" id="heroTagOne">🍝 메뉴 제안!</span>
-        <span class="float-tag tag-two" id="heroTagTwo">✓ 학생 한 표</span>
+        <span class="float-tag tag-two" id="heroTagTwo">✓ 언제나 참여</span>
       </div>
     </section>
 
     <section class="stats-strip" aria-label="서비스 현황">
       <div><strong id="proposalCount">0</strong><span>개의 메뉴와 의견</span></div>
-      <div><strong id="voteCount">0</strong><span>번의 소중한 한 표</span></div>
-      <div><strong id="remainingVoteCount">2/2</strong><span>내 남은 투표권</span></div>
+      <div><strong id="voteCount">0</strong><span>번의 의견 참여</span></div>
+      <div><strong id="remainingVoteCount">2/2</strong><span>반응 가능한 의견</span></div>
     </section>
 
     <section class="opinion-section" id="topOpinions">
       <div class="opinion-intro">
         <div class="school-seal"><img src="assets/seoun-official-logo.png" alt="서운중학교 공식 로고"></div>
         <div class="ranking-switch" role="tablist" aria-label="TOP 5 종류 선택">
-          <button class="active" type="button" data-ranking-kind="meal">급식 메뉴 TOP 5</button>
-          <button type="button" data-ranking-kind="opinion">학생 의견 TOP 5</button>
+          <button class="active" type="button" data-ranking-kind="meal">급식 의견 TOP 5</button>
+          <button type="button" data-ranking-kind="opinion">학교 의견 TOP 5</button>
         </div>
         <span class="eyebrow" id="rankingEyebrow">MEAL CHOICE</span>
-        <h2 id="rankingTitle">급식 메뉴<br><em>TOP 5</em></h2>
-        <p id="rankingDescription">아래 급식 메뉴 투표에서 받은 표가 이 순위에 바로 반영돼요. 가장 많은 표를 받은 메뉴를 한눈에 확인할 수 있어요.</p>
+        <h2 id="rankingTitle">급식 의견<br><em>TOP 5</em></h2>
+        <p id="rankingDescription">아래 급식 의견에 남긴 공감이 순위에 바로 반영돼요. 가장 많은 공감을 받은 메뉴를 한눈에 확인할 수 있어요.</p>
         <button class="light-button" id="rankingComposeButton" data-open-ranking type="button">먹고 싶은 메뉴 제안하기</button>
-        <button class="rank-list-button" id="rankingListButton" data-view-ranking type="button">전체 급식 메뉴 보기 ↓</button>
+        <button class="rank-list-button" id="rankingListButton" data-view-ranking type="button">전체 급식 의견 보기 ↓</button>
       </div>
       <div class="ranking-board" id="rankingBoard" aria-live="polite">
         <div class="ranking-empty"><span>🍱</span><strong>아직 올라온 메뉴가 없어요</strong><small>첫 메뉴를 제안하면 여기에서 1위가 됩니다.</small></div>
@@ -75,20 +75,20 @@
     <section class="ideas-section" id="ideas">
       <div class="section-heading">
         <div>
-          <span class="eyebrow dark">LIVE VOTE</span>
-          <h2 id="boardTitle">먹고 싶은 급식에 투표해요</h2>
+          <span class="eyebrow dark">의견 모아보기</span>
+          <h2 id="boardTitle">급식 의견</h2>
           <p id="boardDescription">메뉴 이름만 보고 먹고 싶어요 또는 별로예요를 눌러주세요.</p>
         </div>
         <button class="refresh-button" id="refreshButton" type="button" aria-label="새로고침">↻ 새로고침</button>
       </div>
 
-      <div class="filters kind-tabs" role="tablist" aria-label="투표 종류">
-        <button class="filter active" type="button" data-kind="meal">🍱 급식 메뉴 투표</button>
-        <button class="filter" type="button" data-kind="opinion">💬 학생 의견 투표</button>
+      <div class="filters kind-tabs" role="tablist" aria-label="의견 종류">
+        <button class="filter active" type="button" data-kind="meal">🍱 급식 의견</button>
+        <button class="filter" type="button" data-kind="opinion">💬 학교 의견</button>
       </div>
 
       <div class="board-toolbar">
-        <span id="resultSummary">투표 내용을 불러오는 중이에요</span>
+        <span id="resultSummary">의견을 불러오는 중이에요</span>
         <label>정렬
           <select id="sortSelect">
             <option value="popular">인기순</option>
@@ -114,23 +114,23 @@
       <div class="how-copy"><span class="eyebrow dark">HOW IT WORKS</span><h2>아주 쉽게 참여해요.</h2></div>
       <ol class="steps">
         <li><b>01</b><strong>의견 내기</strong><span>메뉴 이름 또는 학교에 바라는 점만 간단히 적어요.</span></li>
-        <li><b>02</b><strong>한 표 누르기</strong><span>친구들이 올린 메뉴와 의견에 투표해요.</span></li>
-        <li><b>03</b><strong>TOP 5 확인</strong><span>표가 모이면 순위가 자동으로 바뀌어요.</span></li>
+        <li><b>02</b><strong>공감 나누기</strong><span>친구들이 올린 메뉴와 의견에 공감을 남겨요.</span></li>
+        <li><b>03</b><strong>TOP 5 확인</strong><span>공감이 모이면 순위가 자동으로 바뀌어요.</span></li>
       </ol>
     </section>
 
     <section class="qr-section" id="qrCodes">
-      <div class="qr-heading"><span class="eyebrow dark">SHARE &amp; VOTE</span><h2>친구들과 바로 참여해요</h2><p>휴대전화 카메라로 원하는 QR을 찍으면 해당 투표 화면으로 바로 이동합니다.</p></div>
+      <div class="qr-heading"><span class="eyebrow dark">의견 공유</span><h2>친구들과 바로 참여해요</h2><p>휴대전화 카메라로 원하는 QR을 찍으면 해당 의견 화면으로 바로 이동합니다.</p></div>
       <div class="qr-grid">
-        <article class="qr-card meal-qr"><div><span>급식 투표</span><h3>먹고 싶은 메뉴를 골라요</h3><p>메뉴를 제안하고 친구들과 투표해요.</p><a href="assets/qr-meal.png" download="서운중-급식투표-QR.png">QR 저장하기 ↓</a></div><img src="assets/qr-meal.png" alt="서운중 급식 투표 QR 코드"></article>
-        <article class="qr-card opinion-qr"><div><span>학생 의견</span><h3>학생들의 의견을 모아요</h3><p>학교생활에 관한 의견을 내고 TOP 5에 투표해요.</p><a href="assets/qr-opinion.png" download="서운중-학생의견-QR.png">QR 저장하기 ↓</a></div><img src="assets/qr-opinion.png" alt="서운중 학생 의견 투표 QR 코드"></article>
+        <article class="qr-card meal-qr"><div><span>급식 의견</span><h3>먹고 싶은 메뉴를 제안해요</h3><p>급식 의견을 내고 친구들과 공감을 나눠요.</p><a href="assets/qr-meal.png" download="서운중-급식의견-QR.png">QR 저장하기 ↓</a></div><img src="assets/qr-meal.png" alt="서운중 급식 의견 QR 코드"></article>
+        <article class="qr-card opinion-qr"><div><span>학교 의견</span><h3>학교에서의 개선점을 제안해요</h3><p>학교 의견을 내고 친구들과 공감을 나눠요.</p><a href="assets/qr-opinion.png" download="서운중-학교의견-QR.png">QR 저장하기 ↓</a></div><img src="assets/qr-opinion.png" alt="서운중 학교 의견 QR 코드"></article>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="footer-school"><span class="footer-logo-panel"><img src="assets/seoun-official-logo.png" alt="서운중학교 공식 로고"></span><span>학생 투표 공간</span><small class="creator-credit">장도훈 제작</small></div>
-    <p>서운중 학생들이 언제나 쉽게 의견을 내고 투표하는 공간</p>
+    <div class="footer-school"><span class="footer-logo-panel"><img src="assets/seoun-official-logo.png" alt="서운중학교 공식 로고"></span><span>학생 의견 공간</span><small class="creator-credit">장도훈 제작</small></div>
+    <p>서운중 학생들이 언제나 쉽게 의견을 나누는 공간</p>
     <div><a href="privacy.html">개인정보처리방침</a><span>·</span><button id="copyLinkButton" type="button">친구에게 공유</button></div>
   </footer>
 
@@ -139,12 +139,12 @@
   <dialog class="modal" id="composerDialog">
     <form method="dialog" class="modal-shell" id="proposalForm">
       <button class="modal-close" value="cancel" type="button" data-close-modal aria-label="닫기">×</button>
-      <span class="eyebrow dark">NEW VOTE</span>
+      <span class="eyebrow dark">의견 내기</span>
       <h2 id="composerTitle">무엇을 올릴까요?</h2>
       <p class="modal-intro">복잡하게 쓰지 않아도 돼요. 메뉴나 의견만 간단히 적으면 끝!</p>
       <div class="type-choice" role="radiogroup" aria-label="올릴 내용 종류">
-        <button class="type-option active" data-proposal-type="meal" type="button"><span>🍱</span><b>급식 메뉴</b><small>먹고 싶은 음식 이름</small></button>
-        <button class="type-option" data-proposal-type="opinion" type="button"><span>💬</span><b>학생 의견</b><small>학교생활에 바라는 점</small></button>
+        <button class="type-option active" data-proposal-type="meal" type="button"><span>🍱</span><b>급식 의견</b><small>먹고 싶은 음식 이름</small></button>
+        <button class="type-option" data-proposal-type="opinion" type="button"><span>💬</span><b>학교 의견</b><small>학교생활에 바라는 점</small></button>
       </div>
       <input type="hidden" id="proposalTypeInput" value="meal">
       <label class="field big-field"><span id="titleFieldLabel">먹고 싶은 메뉴 <b>필수</b></span><input id="titleInput" name="title" maxlength="80" required placeholder="예: 치킨마요 덮밥"></label>
@@ -167,6 +167,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="app.js?v=13"></script>
+  <script type="module" src="app.js?v=14"></script>
 </body>
 </html>
