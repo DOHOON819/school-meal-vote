@@ -1,4 +1,4 @@
-import { createBackend } from './backend.js?v=12';
+import { createBackend } from './backend.js?v=13';
 
 const backend = createBackend();
 const requestedKind = new URLSearchParams(location.search).get('tab');

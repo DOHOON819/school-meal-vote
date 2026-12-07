@@ -8,6 +8,11 @@ const DELETE_KIND = 5;
 const PROFILE_D = 'school-meal-profile';
 const RELAYS = ['wss://nos.lol', 'wss://relay.primal.net', 'wss://relay.nostr.band'];
 const KST_OFFSET_SECONDS = 9 * 60 * 60;
+// Exact historical QA posts removed from this website at the owner's request.
+// Relay copies require a deletion event signed by the original author.
+const REMOVED_TEST_POST_IDS = new Set([
+  '02bb33c2f8c8626a5417ca7003be17ca0421bc803693f0a14da907e5d7bce97f'
+]);
 
 const bytesToHex = bytes => [...bytes].map(byte => byte.toString(16).padStart(2, '0')).join('');
 const hexToBytes = hex => new Uint8Array((hex.match(/.{2}/g) || []).map(byte => Number.parseInt(byte, 16)));
@@ -123,6 +128,7 @@ function profileMap(events) {
 }
 
 function safeProposal(event, profiles) {
+  if (REMOVED_TEST_POST_IDS.has(event.id)) return null;
   try {
     const value = JSON.parse(event.content);
     const title = String(value.title || '').trim();
